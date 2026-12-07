@@ -1,16 +1,53 @@
-# React + Vite
+# BS-R1 · Portfolio personal con React y Bootstrap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal de una sola página, creado con **React** (Vite) y **Bootstrap 5.3.8**. Incluye navegación, presentación, habilidades, proyectos y contacto, con diseño responsive para móvil, tablet y escritorio.
 
-Currently, two official plugins are available:
+Ejercicio BS-R1 de la Tarea 1 (Nivel fácil) del módulo Diseño de Interfaces Web · IES L'Estació.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías
 
-## React Compiler
+- React + Vite
+- Bootstrap 5.3.8 (CSS y JavaScript bundle)
+- Git y GitHub
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Instalación y ejecución
 
-## Expanding the ESLint configuration
+Necesitas tener instalado Node.js (versión LTS).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/Cristian82-a/bs-r1-timoftesanchez.git
+cd bs-r1-timoftesanchez
+npm install
+npm run dev
+```
+
+Después abre en el navegador la dirección que aparece en la terminal (normalmente `http://localhost:5173`).
+
+## Estructura de componentes
+
+```
+src/
+├── components/
+│   ├── Navbar.jsx       → Barra de navegación que se pliega en móvil
+│   ├── Hero.jsx         → Cabecera con foto, nombre, frase y sección "Sobre mí"
+│   ├── Skills.jsx       → Barras de progreso generadas desde un array
+│   ├── Projects.jsx     → Sección de proyectos: array de datos y .map()
+│   ├── ProjectCard.jsx  → Tarjeta de un proyecto (recibe los datos por props)
+│   └── Footer.jsx       → Contacto, redes sociales y año actual
+├── App.jsx              → Componente principal que une todas las secciones
+└── main.jsx             → Punto de entrada: importa Bootstrap y monta la app
+```
+
+**Paso de datos:** `Projects.jsx` contiene el array de proyectos y pasa cada uno a `ProjectCard` mediante props (`<ProjectCard proyecto={proyecto} />`).
+
+**Responsive:** se usa la rejilla de Bootstrap (`container`, `row`, `col-12 col-md-6 col-lg-4`) y utilidades de espaciado y color. No hay CSS propio, salvo el ancho de las barras de progreso, que se indica con `style` porque depende de los datos.
+
+## Uso de inteligencia artificial y recursos externos
+
+- El código se ha desarrollado con ayuda de un asistente de IA (Claude, de Anthropic), que ha guiado los pasos y propuesto la estructura y el código de los componentes. Lo he revisado, adaptado (textos, datos personales y niveles) y comprendo su funcionamiento.
+- Las imágenes son marcadores de posición de [placehold.co](https://placehold.co).
+- Documentación consultada: [Bootstrap 5.3](https://getbootstrap.com/docs/5.3/) y [React](https://react.dev).
+
+## Autor
+
+Timofte Sánchez · [critimsan@alu.edu.gva.es](mailto:critimsan@alu.edu.gva.es)
